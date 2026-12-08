@@ -1,0 +1,26 @@
+# Research Hub systemd --user 单元模板：从原子发布槽 live 启动，工作区改代码不影响线上。
+# 安装示例：
+#   cp scripts/research-hub.service ~/.config/systemd/user/research-hub.service
+#   systemctl --user daemon-reload && systemctl --user restart research-hub.service
+[Unit]
+Description=Research Hub - Lightweight AI Research Collaboration & MCP Server (live release slot)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/research-hub/live
+Environment="RESEARCH_HUB_DATA_DIR=%h/.local/share/research-hub"
+Environment="RESEARCH_HUB_DB=%h/.local/share/research-hub/hub.sqlite3"
+Environment="RESEARCH_HUB_TOKEN_FILE=%h/.local/share/research-hub/service-token"
+# 按需设置默认项目 slug（留空时单项目自动推断）：
+# Environment="RESEARCH_HUB_DEFAULT_PROJECT="
+# deploy.sh 写入：RESEARCH_HUB_BUILD_ID / RESEARCH_HUB_RELEASE / RESEARCH_HUB_STATIC_DIR
+EnvironmentFile=%h/.local/share/research-hub/live.env
+ExecStart=%h/.local/share/research-hub/live/.venv/bin/uvicorn research_hub.app:app --host 0.0.0.0 --port 8770 --timeout-graceful-shutdown 5
+Restart=always
+RestartSec=2
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: uv sync --frozen --python ${{ matrix.python-version }}
+
+      - name: Run pytest
+        run: uv run --python ${{ matrix.python-version }} pytest -q
+
+      - name: Check JS and shell syntax
+        run: |
+          for f in static/app.js static/views/*.js; do
+            node --check "$f"
+          done
+          bash -n scripts/deploy.sh scripts/allow-firewall.sh
+
+      - name: Build wheel and verify bundled static assets
+        run: |
+          uv build --wheel --out-dir dist-check
+          python3 -c '
+          import glob, zipfile
+          whl = glob.glob("dist-check/*.whl")[0]
+          names = set(zipfile.ZipFile(whl).namelist())
+          for required in ("research_hub/_static/index.html", "research_hub/_static/app.js", "research_hub/mcp_compact.py"):
+              assert required in names, f"missing {required} in {whl}"
+          print(f"Wheel OK: {whl} ({len(names)} files)")
+          '

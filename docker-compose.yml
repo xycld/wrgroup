@@ -1,0 +1,55 @@
+# Research Hub 一键自托管编排
+# 基础启动（局域网 / Tailscale）：
+#   docker compose up -d
+# 公网自动 HTTPS（需先在 .env 中设置 RESEARCH_HUB_DOMAIN 与 RESEARCH_HUB_PUBLIC_URL）：
+#   docker compose --profile tls up -d
+
+services:
+  hub:
+    build: .
+    image: research-hub:latest
+    container_name: research-hub
+    restart: unless-stopped
+    ports:
+      - "${RESEARCH_HUB_BIND:-127.0.0.1}:${RESEARCH_HUB_PORT:-8770}:8770"
+    volumes:
+      - research_hub_data:/data
+    environment:
+      RESEARCH_HUB_DATA_DIR: /data
+      RESEARCH_HUB_PUBLIC_URL: "${RESEARCH_HUB_PUBLIC_URL:-}"
+      RESEARCH_HUB_DEFAULT_PROJECT: "${RESEARCH_HUB_DEFAULT_PROJECT:-}"
+      # 容器网络下默认禁用本机免密，所有访问均走个人/Agent Bearer Token
+      RESEARCH_HUB_ALLOW_LOCALHOST_NO_AUTH: "${RESEARCH_HUB_ALLOW_LOCALHOST_NO_AUTH:-0}"
+      RESEARCH_HUB_PLAYGROUND_ALLOWED_PORTS: "${RESEARCH_HUB_PLAYGROUND_ALLOWED_PORTS:-8780-8799}"
+      RESEARCH_HUB_PLAYGROUND_DISABLE_PROXY: "${RESEARCH_HUB_PLAYGROUND_DISABLE_PROXY:-0}"
+      RESEARCH_HUB_MCP_PROFILE: "${RESEARCH_HUB_MCP_PROFILE:-compact}"
+      RESEARCH_HUB_ENABLE_DEV_FEEDBACK: "${RESEARCH_HUB_ENABLE_DEV_FEEDBACK:-0}"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8770/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: research-hub-caddy
+    profiles: ["tls"]
+    restart: unless-stopped
+    depends_on:
+      hub:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      RESEARCH_HUB_DOMAIN: "${RESEARCH_HUB_DOMAIN:-localhost}"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  research_hub_data:
+  caddy_data:
+  caddy_config:

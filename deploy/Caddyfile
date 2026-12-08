@@ -1,0 +1,15 @@
+# Research Hub 生产级 Caddy 自动 HTTPS 反向代理配置
+# 支持 SSE 实时事件流（零缓冲）、MCP Streamable HTTP、WebSocket 代理与 200 MiB Git 推送
+
+{$RESEARCH_HUB_DOMAIN:localhost} {
+    request_body {
+        max_size 220MB
+    }
+
+    reverse_proxy hub:8770 {
+        # 关闭输出缓冲，保障 /api/events SSE 与 /mcp SSE 实时推送零延迟
+        flush_interval -1
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-Host {host}
+    }
+}

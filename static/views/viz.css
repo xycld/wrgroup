@@ -1,0 +1,715 @@
+/* ==========================================================================
+   Research Hub v0.7 · 科研可视化与训练监控视图样式（CONTRACT.md 第 11.4 节）
+   严格遵守零可见描边铁律：禁用可见 border / outline，仅以 L0–L4 明暗阶梯与留白层次呈现。
+   前缀统一为 .vz-*，避免与全局 styles.css 冲突。
+   ========================================================================== */
+
+.vz-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vz-panel {
+  background: var(--l2);
+  border-radius: var(--radius-card);
+  padding: 16px 18px;
+}
+
+.vz-panel-subtle {
+  background: var(--l1);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+}
+
+.vz-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.vz-panel-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vz-panel-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.vz-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vz-ctl-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--l3);
+  border-radius: var(--radius-ctl);
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.vz-ctl-group label {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.vz-range {
+  width: 96px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.vz-mono-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  min-width: 34px;
+  text-align: right;
+}
+
+/* —— Run 选择胶囊条 —— */
+.vz-run-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.vz-run-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--l3);
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), opacity var(--transition);
+}
+
+.vz-run-chip:hover {
+  background: var(--l4);
+  color: var(--text-primary);
+}
+
+.vz-run-chip.is-selected {
+  background: var(--l4);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.vz-run-chip.is-dim {
+  opacity: 0.55;
+}
+
+.vz-color-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  display: inline-block;
+}
+
+.vz-chip-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* —— 训练曲线 Small Multiples 网格 —— */
+.vz-curve-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.vz-curve-grid.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 1040px) {
+  .vz-curve-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.vz-chart-card {
+  position: relative;
+  background: var(--l2);
+  border-radius: var(--radius-card);
+  padding: 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vz-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vz-chart-key {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.vz-chart-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.vz-dir-btn {
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--l3);
+  color: var(--text-secondary);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.vz-dir-btn:hover {
+  background: var(--l4);
+  color: var(--text-primary);
+}
+
+.vz-svg-wrap {
+  position: relative;
+  width: 100%;
+  user-select: none;
+}
+
+.vz-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.vz-axis-text {
+  fill: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.vz-axis-label {
+  fill: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.vz-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding-top: 2px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.vz-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+  padding: 2px 5px;
+  transition: background var(--transition);
+}
+
+.vz-legend-item:hover {
+  background: var(--l3);
+  color: var(--text-primary);
+}
+
+.vz-legend-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+/* —— 悬浮十字准星 Tooltip —— */
+.vz-tooltip {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  background: var(--l4);
+  border-radius: var(--radius-ctl);
+  padding: 9px 11px;
+  box-shadow: var(--shadow-pop);
+  min-width: 180px;
+  max-width: 300px;
+  font-size: 11.5px;
+  color: var(--text-primary);
+}
+
+.vz-tooltip.hidden {
+  display: none;
+}
+
+.vz-tt-head {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.vz-tt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 0;
+}
+
+.vz-tt-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.vz-tt-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.vz-tt-raw {
+  color: var(--text-muted);
+  font-size: 10.5px;
+  margin-left: 4px;
+}
+
+/* —— 统计图表双卡布局 —— */
+.vz-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 1120px) {
+  .vz-stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.vz-point-clickable {
+  cursor: pointer;
+}
+
+/* —— 演进树 DAG 画布 —— */
+.vz-dag-viewport {
+  background: var(--l1);
+  border-radius: var(--radius-card);
+  overflow: auto;
+  max-height: 68vh;
+  padding: 18px;
+}
+
+.vz-dag-stage {
+  transform-origin: 0 0;
+  display: inline-block;
+}
+
+.vz-dag-node {
+  cursor: pointer;
+}
+
+.vz-dag-node:hover .vz-dag-card {
+  fill: var(--l3);
+}
+
+.vz-dag-card {
+  fill: var(--l2);
+  transition: fill var(--transition);
+}
+
+.vz-dag-title {
+  fill: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.vz-dag-sub {
+  fill: var(--text-secondary);
+  font-size: 11px;
+}
+
+.vz-dag-delta {
+  fill: var(--text-muted);
+  font-size: 10.5px;
+}
+
+.vz-dag-metric {
+  fill: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* —— 科研图表画廊 —— */
+.vz-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 14px;
+}
+
+.vz-media-card {
+  background: var(--l2);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.vz-media-card.is-picked {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.vz-media-thumb-wrap {
+  position: relative;
+  background: var(--l1);
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.vz-media-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.vz-media-placeholder {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.vz-media-body {
+  padding: 12px 14px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.vz-media-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.vz-media-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.vz-media-caption {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.vz-media-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.vz-compare-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--l3);
+}
+
+.vz-compare-pick:hover {
+  background: var(--l4);
+  color: var(--text-primary);
+}
+
+/* —— Run 详情抽屉内的 Sparklines 与缩略图 —— */
+.vz-spark-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 680px) {
+  .vz-spark-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.vz-spark-card {
+  background: var(--l3);
+  border-radius: var(--radius-ctl);
+  padding: 10px 12px 8px;
+}
+
+.vz-spark-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.vz-spark-key {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vz-spark-val {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.vz-drawer-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.vz-drawer-media-tile {
+  background: var(--l3);
+  border-radius: var(--radius-ctl);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.vz-drawer-media-tile img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: var(--l1);
+  display: block;
+}
+
+.vz-drawer-media-label {
+  padding: 6px 8px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* —— Markdown 内嵌受鉴权科研图片 —— */
+.md-media-figure {
+  margin: 10px 0;
+  background: var(--l1);
+  border-radius: var(--radius-ctl);
+  padding: 8px;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.md-media-img {
+  display: block;
+  max-width: min(100%, 640px);
+  max-height: 420px;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-xs);
+  cursor: zoom-in;
+  background: var(--l0);
+}
+
+.md-media-cap {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* —— 拖拽上传区 —— */
+.vz-dropzone {
+  background: var(--l3);
+  border-radius: var(--radius-card);
+  padding: 20px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.vz-dropzone:hover,
+.vz-dropzone.is-dragover {
+  background: var(--l4);
+}
+
+.vz-upload-preview {
+  max-height: 200px;
+  max-width: 100%;
+  border-radius: var(--radius-ctl);
+  margin: 10px auto 0;
+  display: block;
+  object-fit: contain;
+  background: var(--l1);
+}
+
+/* —— 全屏灯箱与双图并排对比 —— */
+.vz-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(6, 7, 10, 0.86);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  gap: 14px;
+}
+
+.vz-lightbox-overlay.hidden {
+  display: none;
+}
+
+.vz-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--l2);
+  border-radius: var(--radius-card);
+  padding: 10px 16px;
+}
+
+.vz-lightbox-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.vz-lightbox-stage.is-compare {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .vz-lightbox-stage.is-compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.vz-lightbox-pane {
+  background: var(--l1);
+  border-radius: var(--radius-card);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 10px;
+}
+
+.vz-lightbox-img-box {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+.vz-lightbox-img-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-xs);
+}
+
+/* —— 上报示例折叠引导 —— */
+.vz-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.vz-guide-card {
+  background: var(--l1);
+  border-radius: var(--radius-ctl);
+  padding: 12px 14px;
+}
+
+.vz-guide-card h4 {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  color: var(--text-primary);
+}
+
+.vz-guide-card pre {
+  margin: 0;
+  background: var(--l0);
+  padding: 9px 10px;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  overflow-x: auto;
+  white-space: pre;
+}
